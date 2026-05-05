@@ -3,11 +3,12 @@ from database import init_db
 import crud
 from schemas import MemberCreate, MemberUpdate, MemberPatch
 
-app = FastAPI(title="Sport Club API")
 
+app = FastAPI(title="Sport Club API")
 @app.on_event("startup")
 def startup():
     init_db()
+
 
 @app.get("/members")
 def get_members():
